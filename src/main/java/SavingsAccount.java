@@ -1,7 +1,7 @@
 package com.bac.banking.model;
 
 public class SavingsAccount extends Account implements InterestBearing {
-    public static final double MONTHLY_INTEREST_RATE = 0.0005; // 0.05% monthly
+    public static final double MONTHLY_INTEREST_RATE = 0.0005;
 
     public SavingsAccount(String accountNumber, double initialBalance, String branch, Customer customer) {
         super(accountNumber, initialBalance, branch, customer);
