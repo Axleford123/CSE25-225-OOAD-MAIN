@@ -6,7 +6,7 @@ import java.time.format.DateTimeFormatter;
 public class Transaction {
     private String transactionId;
     private String accountNumber;
-    private String type; // DEPOSIT, WITHDRAWAL, INTEREST, FEE
+    private String type;
     private double amount;
     private double charge;
     private double balanceAfter;
