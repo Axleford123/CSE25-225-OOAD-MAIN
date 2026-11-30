@@ -2,7 +2,7 @@ package com.bac.banking.model;
 
 public class InvestmentAccount extends Account implements InterestBearing {
     public static final double MINIMUM_OPENING_DEPOSIT = 500.00;
-    public static final double MONTHLY_INTEREST_RATE = 0.05; // 5% monthly
+    public static final double MONTHLY_INTEREST_RATE = 0.05;
 
     public InvestmentAccount(String accountNumber, double initialDeposit, String branch, Customer customer) {
         super(accountNumber, initialDeposit, branch, customer);
