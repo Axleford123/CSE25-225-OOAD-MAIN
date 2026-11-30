@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.UUID;
 
 public abstract class Account {
-    public static final double DEPOSIT_FEE_RATE = 0.02;    // 2:100 charge rate per mock interview
-    public static final double WITHDRAWAL_FEE_RATE = 0.01; // 1:100 charge rate per mock interview
+    public static final double DEPOSIT_FEE_RATE = 0.02;    
+    public static final double WITHDRAWAL_FEE_RATE = 0.01; 
 
     protected String accountNumber;
     protected double balance;
@@ -26,13 +26,9 @@ public abstract class Account {
         this.status = AccountStatus.ACTIVE;
         this.history = new ArrayList<>();
     }
-
-    // Standard deposit with default description
     public void deposit(double amount) {
         deposit(amount, "Cash/Electronic Deposit");
     }
-
-    // Overloaded deposit method (Method Overloading)
     public void deposit(double amount, String description) {
         validateActiveStatus();
         if (amount <= 0) {
@@ -44,8 +40,6 @@ public abstract class Account {
 
         recordTransaction("DEPOSIT", amount, charge, description);
     }
-
-    // Abstract polymorphic withdrawal method (Method Overriding in subclasses)
     public abstract void withdraw(double amount);
 
     public abstract String getAccountType();
