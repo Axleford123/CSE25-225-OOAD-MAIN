@@ -7,7 +7,7 @@ public class Customer {
     private String customerId;
     private String username;
     private String password;
-    private String role; // "CUSTOMER" or "STAFF"
+    private String role;
     private String firstname;
     private String surname;
     private String contacts;
