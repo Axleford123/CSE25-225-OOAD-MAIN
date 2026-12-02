@@ -71,24 +71,21 @@ public class DatabaseManager {
         }
     }
 
-    // Inserts 10 sample customer records (plus 1 bank staff admin) per Assignment Guideline #4
     private static void seedSampleRecords(Connection conn) throws SQLException {
         try (Statement check = conn.createStatement();
              ResultSet rs = check.executeQuery("SELECT COUNT(*) FROM customers")) {
             if (rs.next() && rs.getInt(1) > 0) {
-                return; // Already seeded
+                return; 
             }
         }
 
         CustomerDAO customerDAO = new CustomerDAO();
         AccountDAO accountDAO = new AccountDAO();
 
-        // Bank Staff user for managing account statuses (Active, Frozen, Closed)
         Customer staff = new Customer("STAFF-001", "admin", "admin123", "STAFF",
                 "Boitumelo", "Kgosidintsi", "71000000", "Plot 54355, CBD Gaborone");
         customerDAO.saveCustomer(staff);
 
-        // 10 Sample Customers
         Object[][] sampleData = {
             {"CUST-001", "lesley", "pass123", "Lesley", "Rankata", "72111001", "Block 6, Gaborone", "Debswana", "3614200", "Orapa House, Gaborone", 1500000.0},
             {"CUST-002", "thabo", "pass123", "Thabo", "Mokoena", "72111002", "Phase 2, Gaborone", "Mascom Wireless", "3903396", "Tsholetsa House, Gaborone", 950000.0},
@@ -108,14 +105,12 @@ public class DatabaseManager {
                     (String) row[3], (String) row[4], (String) row[5], (String) row[6]);
             customerDAO.saveCustomer(c);
 
-            // Give each sample customer a Savings Account and an Investment Account
             SavingsAccount sav = new SavingsAccount("SAV-100" + (i + 1), 1500.0 + (i * 200), "Main Mall Branch", c);
             accountDAO.createAccount(sav);
 
             InvestmentAccount inv = new InvestmentAccount("INV-200" + (i + 1), 1000.0 + (i * 500), "CBD Branch", c);
             accountDAO.createAccount(inv);
 
-            // Give the first 5 customers a Cheque Account as well
             if (i < 5) {
                 ChequeAccount chq = new ChequeAccount("CHQ-300" + (i + 1), 3500.0 + (i * 300), "Fairgrounds Branch", c,
                         (String) row[7], (String) row[8], (String) row[9], (Double) row[10]);
